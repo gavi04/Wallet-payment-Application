@@ -1,14 +1,14 @@
-# Paytm Clone - Digital Payment Application
+# Digital Wallet Payment Platform
 
-A full-stack digital payment application built with Next.js, TypeScript, and PostgreSQL, featuring user authentication, P2P transfers, on-ramp transactions, and a complete banking simulation.
+A comprehensive wallet-based payment platform built with Next.js, TypeScript, and PostgreSQL, featuring secure user authentication, P2P transfers, on-ramp transactions, and a complete banking simulation for seamless digital payments.
 
 ## 🚀 Features
 
-### Core Payment Features
+### Core Wallet Features
 - **User Authentication** - Secure login with NextAuth.js
-- **Balance Management** - Real-time balance tracking with available and locked amounts
+- **Digital Wallet Management** - Real-time balance tracking with available and locked amounts
 - **P2P Money Transfer** - Send money to other users using phone numbers
-- **On-Ramp Transactions** - Add money to wallet through bank integration
+- **Wallet Recharge** - Add money to wallet through bank integration
 - **Transaction History** - Complete transaction tracking and history
 - **Real-time Updates** - Live balance and transaction updates
 
@@ -68,9 +68,9 @@ This is a monorepo built with **Turborepo** containing multiple applications:
 
 ### Core Models
 - **User** - User accounts with authentication
-- **Balance** - User balance tracking (available/locked)
+- **Balance** - Digital wallet balance tracking (available/locked)
 - **p2pTransfer** - Peer-to-peer transfer records
-- **OnRampTransaction** - Bank-to-wallet transaction records
+- **OnRampTransaction** - Bank-to-wallet recharge records
 - **Merchant** - Merchant account management
 
 ### Key Features
@@ -136,12 +136,12 @@ This is a monorepo built with **Turborepo** containing multiple applications:
 5. Transaction record is created
 6. Real-time balance updates
 
-### On-Ramp Transaction Flow
-1. User initiates "Add Money" with amount
+### Wallet Recharge Flow
+1. User initiates "Add Money" to wallet with amount
 2. System creates pending transaction record
 3. User is redirected to mock bank interface
 4. Bank processes payment and calls webhook
-5. Webhook updates transaction status and user balance
+5. Webhook updates transaction status and wallet balance
 6. User is redirected back with success confirmation
 
 ## 🏦 Banking Simulation
@@ -177,11 +177,11 @@ npx prisma db push   # Push schema changes to database
 3. Create UI components in `apps/user-app/components/`
 4. Update database schema in `packages/db/prisma/schema.prisma`
 
-## 🧪 Testing the Application
+## 🧪 Testing the Wallet Platform
 
 1. **Start all services** with `npm run dev`
 2. **Register a new user** at http://localhost:3000
-3. **Add money** through the transfer page
+3. **Recharge your wallet** through the transfer page
 4. **Complete the mock bank payment** process
 5. **Send money** to another user via P2P transfer
 6. **View transaction history** in the transactions page
