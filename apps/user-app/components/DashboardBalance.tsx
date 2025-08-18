@@ -45,32 +45,50 @@ export function DashboardBalance() {
 
     return (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-            <Card title="Total Balance">
-                <div className="text-center">
-                    <div className="text-3xl font-bold text-green-600 mb-1">
-                        ₹{((balance?.amount || 0) + (balance?.locked || 0)) / 100}
+            {/* Total Balance Card */}
+            <div className="bg-gradient-to-br from-emerald-500 to-green-600 rounded-2xl p-6 text-white shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1">
+                <div className="flex items-center justify-between mb-4">
+                    <div className="text-sm font-medium opacity-90">Total Balance</div>
+                    <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">
+                        <span className="text-lg">💰</span>
                     </div>
-                    <div className="text-sm text-gray-500">Total Funds</div>
                 </div>
-            </Card>
+                <div className="text-3xl font-bold mb-1">
+                    ₹{((balance?.amount || 0) + (balance?.locked || 0)) / 100}
+                </div>
+                <div className="text-xs opacity-75">All your funds combined</div>
+                <div className="absolute -bottom-2 -right-2 w-16 h-16 bg-white/10 rounded-full"></div>
+            </div>
             
-            <Card title="Available Balance">
-                <div className="text-center">
-                    <div className="text-3xl font-bold text-blue-600 mb-1">
-                        ₹{(balance?.amount || 0) / 100}
+            {/* Available Balance Card */}
+            <div className="bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl p-6 text-white shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1">
+                <div className="flex items-center justify-between mb-4">
+                    <div className="text-sm font-medium opacity-90">Available Balance</div>
+                    <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">
+                        <span className="text-lg">⚡</span>
                     </div>
-                    <div className="text-sm text-gray-500">Ready to Use</div>
                 </div>
-            </Card>
+                <div className="text-3xl font-bold mb-1">
+                    ₹{(balance?.amount || 0) / 100}
+                </div>
+                <div className="text-xs opacity-75">Ready for transactions</div>
+                <div className="absolute -bottom-2 -right-2 w-16 h-16 bg-white/10 rounded-full"></div>
+            </div>
             
-            <Card title="Locked Balance">
-                <div className="text-center">
-                    <div className="text-3xl font-bold text-orange-600 mb-1">
-                        ₹{(balance?.locked || 0) / 100}
+            {/* Locked Balance Card */}
+            <div className="bg-gradient-to-br from-orange-500 to-red-500 rounded-2xl p-6 text-white shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1">
+                <div className="flex items-center justify-between mb-4">
+                    <div className="text-sm font-medium opacity-90">Locked Balance</div>
+                    <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">
+                        <span className="text-lg">🔒</span>
                     </div>
-                    <div className="text-sm text-gray-500">In Processing</div>
                 </div>
-            </Card>
+                <div className="text-3xl font-bold mb-1">
+                    ₹{(balance?.locked || 0) / 100}
+                </div>
+                <div className="text-xs opacity-75">Currently processing</div>
+                <div className="absolute -bottom-2 -right-2 w-16 h-16 bg-white/10 rounded-full"></div>
+            </div>
         </div>
     );
 } 

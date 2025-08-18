@@ -31,7 +31,7 @@ export const authOptions = {
   ],
   pages: {
     signIn: "/signin",
-    signOut: "/signin"
+    signOut: "/"
   },
   secret: process.env.NEXTAUTH_SECRET || "merchant-secret",
   session: { strategy: 'jwt' as const },

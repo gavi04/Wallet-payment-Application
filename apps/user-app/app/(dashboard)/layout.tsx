@@ -6,9 +6,9 @@ export default function Layout({
   children: React.ReactNode;
 }): JSX.Element {
   return (
-    <div className="flex">
-        <div className="w-72 border-r border-slate-300 min-h-screen mr-4 pt-28">
-            <div>
+    <div className="flex min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100">
+        <div className="w-72 bg-white/80 backdrop-blur-sm border-r border-slate-200/50 min-h-screen shadow-xl">
+            <div className="pt-28 px-4 space-y-2">
                 <SidebarItem href={"/dashboard"} icon={<HomeIcon />} title="Home" />
                 <SidebarItem href={"/transfer"} icon={<TransferIcon />} title="Transfer" />
                 <SidebarItem href={"/transactions"} icon={<TransactionsIcon />} title="Transactions" />
@@ -16,7 +16,9 @@ export default function Layout({
                 <SidebarItem href={"/pay-merchant"} icon={<MerchantIcon />} title="Pay Merchant" />
             </div>
         </div>
+        <div className="flex-1 overflow-auto">
             {children}
+        </div>
     </div>
   );
 }

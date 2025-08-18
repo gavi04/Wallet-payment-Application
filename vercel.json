@@ -1,0 +1,25 @@
+{
+  "projects": [
+    {
+      "name": "payfast-user",
+      "source": "apps/user-app",
+      "framework": "nextjs",
+      "env": {
+        "NEXTAUTH_URL": "@nextauth-url-user",
+        "NEXTAUTH_SECRET": "@nextauth-secret-user",
+        "DATABASE_URL": "@database-url",
+        "NEXT_PUBLIC_MERCHANT_URL": "@merchant-url"
+      }
+    },
+    {
+      "name": "payfast-merchant", 
+      "source": "apps/merchant-app",
+      "framework": "nextjs",
+      "env": {
+        "NEXTAUTH_URL": "@nextauth-url-merchant",
+        "NEXTAUTH_SECRET": "@nextauth-secret-merchant", 
+        "DATABASE_URL": "@database-url"
+      }
+    }
+  ]
+}
