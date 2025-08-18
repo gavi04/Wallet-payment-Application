@@ -23,6 +23,16 @@ export const authOptions = {
             if (existingUser) {
                 const passwordValidation = await bcrypt.compare(credentials.password, existingUser.password);
                 if (passwordValidation) {
+                    // Ensure user has a Balance row
+                    await db.balance.upsert({
+                        where: { userId: existingUser.id },
+                        update: {},
+                        create: {
+                            userId: existingUser.id,
+                            amount: 0,
+                            locked: 0
+                        }
+                    })
                     return {
                         id: existingUser.id.toString(),
                         name: existingUser.name,
@@ -36,7 +46,14 @@ export const authOptions = {
                 const user = await db.user.create({
                     data: {
                         number: credentials.phone,
-                        password: hashedPassword
+                        password: hashedPassword,
+                        // Create initial balance on first signup/login
+                        Balance: {
+                            create: {
+                                amount: 0,
+                                locked: 0
+                            }
+                        }
                     }
                 });
             
@@ -53,7 +70,7 @@ export const authOptions = {
           },
         })
     ],
-    secret: process.env.JWT_SECRET || "secret",
+    secret: process.env.NEXTAUTH_SECRET || "secret",
     callbacks: {
         // TODO: can u fix the type here? Using any is bad
         async session({ token, session }: any) {

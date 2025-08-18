@@ -13,6 +13,7 @@ export default function Layout({
                 <SidebarItem href={"/transfer"} icon={<TransferIcon />} title="Transfer" />
                 <SidebarItem href={"/transactions"} icon={<TransactionsIcon />} title="Transactions" />
                 <SidebarItem href={"/p2p"} icon={<P2PTransferIcon />} title="P2P Transfer" />
+                <SidebarItem href={"/pay-merchant"} icon={<MerchantIcon />} title="Pay Merchant" />
             </div>
         </div>
             {children}
@@ -42,5 +43,11 @@ function TransactionsIcon() {
 function P2PTransferIcon() {
   return <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" className="w-6 h-6">
     <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25" />
+  </svg>
+}
+
+function MerchantIcon() {
+  return <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" className="w-6 h-6">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 21v-7.5a.75.75 0 01.75-.75h3a.75.75 0 01.75.75V21m-4.5 0H2.25A2.25 2.25 0 010 18.75V9.108c0-1.029.694-1.925 1.688-2.104L6 6.688V6a3 3 0 118 .688v.75l4.312.326c.994.179 1.688 1.075 1.688 2.104V18.75A2.25 2.25 0 0118.75 21H13.5z" />
   </svg>
 }

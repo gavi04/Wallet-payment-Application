@@ -20,6 +20,7 @@ interface Transaction {
 export function RecentTransactions() {
     const [transactions, setTransactions] = useState<Transaction[]>([]);
     const [loading, setLoading] = useState(true);
+    const [currentUserId, setCurrentUserId] = useState<number | null>(null);
 
     useEffect(() => {
         const fetchTransactions = async () => {
@@ -31,6 +32,7 @@ export function RecentTransactions() {
                 ].sort((a, b) => new Date(b.timestamp || b.startTime).getTime() - new Date(a.timestamp || a.startTime).getTime());
                 
                 setTransactions(allTransactions.slice(0, 5)); // Show only 5 most recent
+                if (result.currentUserId) setCurrentUserId(result.currentUserId);
             }
             setLoading(false);
         };
@@ -50,7 +52,7 @@ export function RecentTransactions() {
         if (transaction.type === 'onramp') {
             return '🏦';
         } else {
-            const isReceived = transaction.toUserId === 1; // Assuming current user ID is 1
+            const isReceived = currentUserId !== null && transaction.toUserId === currentUserId;
             return isReceived ? '📥' : '📤';
         }
     };
@@ -59,7 +61,7 @@ export function RecentTransactions() {
         if (transaction.type === 'onramp') {
             return `Add Money - ${transaction.provider}`;
         } else {
-            const isReceived = transaction.toUserId === 1;
+            const isReceived = currentUserId !== null && transaction.toUserId === currentUserId;
             if (isReceived) {
                 return `Received from ${transaction.fromUser?.name || 'Unknown'}`;
             } else {
@@ -69,7 +71,7 @@ export function RecentTransactions() {
     };
 
     const getAmountColor = (transaction: Transaction) => {
-        if (transaction.type === 'p2p' && transaction.toUserId === 1) {
+        if (transaction.type === 'p2p' && currentUserId !== null && transaction.toUserId === currentUserId) {
             return 'text-green-600';
         }
         return 'text-gray-900';
@@ -119,7 +121,7 @@ export function RecentTransactions() {
                                 </div>
                             </div>
                             <div className={`font-semibold ${getAmountColor(transaction)}`}>
-                                {transaction.type === 'p2p' && transaction.toUserId === 1 ? '+' : ''}₹{(transaction.amount / 100).toFixed(2)}
+                                {transaction.type === 'p2p' && currentUserId !== null && transaction.toUserId === currentUserId ? '+' : ''}₹{(transaction.amount / 100).toFixed(2)}
                             </div>
                         </div>
                     ))}

@@ -37,6 +37,7 @@ export function TransactionsCard() {
     const [transactions, setTransactions] = useState<TransactionsData | null>(null);
     const [loading, setLoading] = useState(true);
     const [activeTab, setActiveTab] = useState<'all' | 'onramp' | 'p2p'>('all');
+    const [currentUserId, setCurrentUserId] = useState<number | null>(null);
 
     useEffect(() => {
         const fetchTransactions = async () => {
@@ -46,6 +47,7 @@ export function TransactionsCard() {
                     onRampTransactions: result.onRampTransactions || [],
                     p2pTransactions: result.p2pTransactions || []
                 });
+                if (result.currentUserId) setCurrentUserId(result.currentUserId);
             }
             setLoading(false);
         };
@@ -159,7 +161,7 @@ export function TransactionsCard() {
                     <div className="space-y-4">
                         {filteredTransactions.map((transaction) => {
                             const isP2P = transaction.type === 'p2p';
-                            const isReceived = isP2P && transaction.toUserId === 1; // Assuming current user ID is 1
+                            const isReceived = isP2P && currentUserId !== null && transaction.toUserId === currentUserId;
                             
                             return (
                                 <div key={`${transaction.type}-${transaction.id}`} className="border border-gray-200 rounded-lg p-4 hover:bg-gray-50 transition-colors">

@@ -31,27 +31,32 @@ app.post("/hdfcWebhook", async (req, res) => {
     };
 
     try {
-        await db.$transaction([
-            db.balance.updateMany({
-                where: {
-                    userId: Number(paymentInformation.userId)
-                },
+        // Ensure a Balance row exists, then increment and mark transaction success
+        await db.$transaction(async (tx) => {
+            await tx.balance.upsert({
+                where: { userId: Number(paymentInformation.userId) },
+                update: {},
+                create: {
+                    userId: Number(paymentInformation.userId),
+                    amount: 0,
+                    locked: 0
+                }
+            });
+
+            await tx.balance.update({
+                where: { userId: Number(paymentInformation.userId) },
                 data: {
                     amount: {
-                        // You can also get this from your DB
                         increment: Number(paymentInformation.amount)
                     }
                 }
-            }),
-            db.onRampTransaction.updateMany({
-                where: {
-                    token: paymentInformation.token
-                }, 
-                data: {
-                    status: "Success",
-                }
-            })
-        ]);
+            });
+
+            await tx.onRampTransaction.updateMany({
+                where: { token: paymentInformation.token },
+                data: { status: "Success" }
+            });
+        });
 
         res.json({
             message: "Captured"

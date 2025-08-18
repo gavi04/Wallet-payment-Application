@@ -19,6 +19,13 @@ export function QuickActions() {
             color: "bg-blue-500 hover:bg-blue-600"
         },
         {
+            title: "Pay Merchant",
+            description: "Pay to merchant by phone",
+            icon: "🏪",
+            href: "/pay-merchant",
+            color: "bg-orange-500 hover:bg-orange-600"
+        },
+        {
             title: "View Transactions",
             description: "Check your transaction history",
             icon: "📋",
@@ -29,7 +36,7 @@ export function QuickActions() {
 
     return (
         <Card title="Quick Actions">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                 {actions.map((action) => (
                     <Link key={action.title} href={action.href}>
                         <div className={`${action.color} text-white p-4 rounded-lg cursor-pointer transition-colors`}>

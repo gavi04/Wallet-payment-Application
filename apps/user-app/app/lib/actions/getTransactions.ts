@@ -53,6 +53,7 @@ export async function getTransactions() {
         });
 
         return {
+            currentUserId: userId,
             onRampTransactions,
             p2pTransactions
         }
