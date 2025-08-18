@@ -17,17 +17,27 @@ export default function MerchantSignin() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setMessage(null);
+    if (!phone || !password) {
+      setMessage("Please enter phone and password");
+      return;
+    }
     setLoading(true);
-    const res = await signIn("credentials", {
-      phone,
-      password,
-      redirect: false
-    });
-    setLoading(false);
-    if (res && !res.error) {
-      router.push("/");
-    } else {
-      setMessage(res?.error || "Sign in failed");
+    try {
+      const res = await signIn("credentials", {
+        phone,
+        password,
+        redirect: false
+      });
+      if (res && !res.error) {
+        router.push("/");
+      } else {
+        const errorText = res?.error === "CredentialsSignin" ? "Invalid phone or password" : (res?.error || "Sign in failed");
+        setMessage(errorText);
+      }
+    } catch (err) {
+      setMessage("Unable to sign in. Please try again.");
+    } finally {
+      setLoading(false);
     }
   };
 

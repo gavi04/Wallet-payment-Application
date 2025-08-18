@@ -24,18 +24,8 @@ export const authOptions = {
           });
           return { id: existing.id.toString(), name: existing.name, email: existing.email ?? existing.number };
         }
-
-        const created = await db.merchant.create({
-          data: {
-            number: credentials.phone,
-            name: credentials.name || null,
-            email: null,
-            password: hashedPassword
-          },
-          select: { id: true, name: true, number: true }
-        });
-        await db.merchantBalance.create({ data: { merchantId: created.id, amount: 0, locked: 0 } });
-        return { id: created.id.toString(), name: created.name, email: created.number };
+        // Remove the creation logic from the authorize function
+        return null; // Return null if no existing merchant is found
       }
     })
   ],

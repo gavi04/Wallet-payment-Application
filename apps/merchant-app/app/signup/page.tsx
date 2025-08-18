@@ -19,17 +19,27 @@ export default function MerchantSignup() {
     e.preventDefault();
     setMessage(null);
     setLoading(true);
-    const res = await signIn("credentials", {
-      phone,
-      name,
-      password,
-      redirect: false
-    });
-    setLoading(false);
-    if (res && !res.error) {
-      router.push("/");
-    } else {
-      setMessage(res?.error || "Signup failed");
+    try {
+      const resp = await fetch("/api/merchant/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ phone, name, password })
+      });
+      if (!resp.ok) {
+        const data = await resp.json().catch(() => ({}));
+        throw new Error(data.message || "Signup failed");
+      }
+      // Auto sign-in after successful signup
+      const res = await signIn("credentials", { phone, password, redirect: false });
+      if (res && !res.error) {
+        router.push("/");
+      } else {
+        setMessage(res?.error || "Signed up, but sign-in failed");
+      }
+    } catch (err: any) {
+      setMessage(err.message || "Signup failed");
+    } finally {
+      setLoading(false);
     }
   };
 
